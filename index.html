@@ -6,6 +6,24 @@
 <title>Mirandi Restaurant — oilaviy restoran va zamonaviy choyxona, Toshkent</title>
 <meta name="description" content="Mirandi — Toshkentdagi oilaviy halol restoran va zamonaviy choyxona. Milliy, uyg‘ur va yevropa taomlari, 20 dan 150 kishigacha banket zallari, yetkazib berish.">
 <link rel="icon" href="assets/logo.png">
+<link rel="canonical" href="https://mirandi-restaurant.netlify.app/">
+<meta name="theme-color" content="#160810">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:site_name" content="Mirandi Restaurant">
+<meta property="og:url" content="https://mirandi-restaurant.netlify.app/">
+<meta property="og:title" content="Mirandi — oilaviy restoran va choyxona · Toshkent">
+<meta property="og:description" content="Mazali taom, samimiy dasturxon. Har kuni 09:00–23:00. Bron: +998 99 861 20 20">
+<meta property="og:image" content="https://mirandi-restaurant.netlify.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mirandi restorani: milliy assorti, ish vaqti va telefon raqami">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mirandi — oilaviy restoran va choyxona · Toshkent">
+<meta name="twitter:description" content="Mazali taom, samimiy dasturxon. Har kuni 09:00–23:00. Bron: +998 99 861 20 20">
+<meta name="twitter:image" content="https://mirandi-restaurant.netlify.app/assets/og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -16,6 +34,8 @@
   "telephone": ["+998998612020", "+998951952121", "+998954442121"],
   "address": {"@type": "PostalAddress", "streetAddress": "98HC+3FR", "addressLocality": "Toshkent", "addressCountry": "UZ"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "23:00"}],
+  "image": "https://mirandi-restaurant.netlify.app/assets/og-image.jpg",
+  "url": "https://mirandi-restaurant.netlify.app/",
   "sameAs": ["https://t.me/mirandi_restaurant", "https://www.instagram.com/mirandi_restaurant/"]
 }
 </script>
@@ -224,11 +244,22 @@
   .promo-actions .btn{justify-content:center}
   .events{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
   .events li{background:var(--wine);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+  .source{margin:-18px 0 30px;font-size:12.5px;color:var(--muted)}
+  .source a,.rating-src{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .rating-src{font-size:14px}
+  .rating-src:hover,.source a:hover{color:var(--gold)}
   .directions{margin:12px 0 0;font-size:14px;color:var(--muted)}
   .directions a{color:var(--cream);border-bottom:1px solid var(--gold)}
   .mnav-social{display:flex;gap:20px;margin-top:18px}
   .mnav .mnav-social a{border:0;padding:6px 0;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
   .mnav-social svg{width:18px;height:18px;color:var(--gold)}
+
+  /* Language switcher */
+  .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:42px}
+  .lang button{background:none;border:0;padding:0 11px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;letter-spacing:.02em}
+  .lang button:hover{color:var(--cream)}
+  .lang button[aria-pressed="true"]{background:var(--wine);color:#fff}
+  .lang-m{display:none}
 
   /* Mobile menu (hidden on desktop) */
   .menu-btn,.call-icon{display:none}
@@ -238,10 +269,14 @@
   @media (max-width:1180px){
     .hero .wrap{grid-template-columns:1.15fr .85fr}
     .perks li{padding:0 14px}
+    .top-actions .social{display:none}
+    .brand-name small{white-space:nowrap}
   }
   @media (max-width:1080px){
     .nav{gap:18px;font-size:14px}
     .top .wrap{gap:22px}
+    .top-actions .btn{display:none}
+    .call-icon{display:grid}
   }
   @media (max-width:960px){
     .nav{display:none}
@@ -251,6 +286,7 @@
     .mnav a{padding:14px 2px;border-bottom:1px solid rgba(226,176,90,.12);text-decoration:none;font-size:17px;font-weight:600}
     .mnav a:hover{color:var(--gold)}
     .mnav .btn{margin-top:18px;justify-content:center;border-bottom:0}
+    .mnav .lang button{border:0;padding:0 16px}
 
     .hero{padding:36px 0 72px}
     .hero::before{inset:-10% -30% auto -30%;height:70%}
@@ -286,6 +322,8 @@
     .top-actions .btn{display:none}
     .call-icon{display:grid}
     .top-actions .social{display:none}
+    .top-actions .lang{display:none}
+    .mnav .lang-m{display:flex;align-self:flex-start;margin-top:18px}
     .promo-box{grid-template-columns:1fr;padding:24px 20px}
     .promo-actions .btn{flex:1 1 100%}
 
@@ -379,6 +417,7 @@
       <a href="#aloqa">Aloqa</a>
     </nav>
     <div class="top-actions">
+      <div class="lang" role="group" aria-label="Til · Язык · Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
       <a class="icon-btn social" href="https://www.instagram.com/mirandi_restaurant/" target="_blank" rel="noopener" aria-label="Instagram sahifamiz"><svg><use href="#i-ig"/></svg></a>
       <a class="icon-btn social" href="https://t.me/mirandi_restaurant" target="_blank" rel="noopener" aria-label="Telegram kanalimiz"><svg><use href="#i-tg"/></svg></a>
       <a class="icon-btn call-icon" href="tel:+998998612020" aria-label="Qo‘ng‘iroq qilish"><svg><use href="#i-phone"/></svg></a>
@@ -394,6 +433,7 @@
     <a href="#sharhlar">Sharhlar</a>
     <a href="#aloqa">Aloqa</a>
     <a class="btn btn-gold" href="tel:+998998612020"><svg><use href="#i-phone"/></svg>Stol band qilish</a>
+    <div class="lang lang-m" role="group" aria-label="Til · Язык · Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
     <div class="mnav-social">
       <a href="https://www.instagram.com/mirandi_restaurant/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
       <a href="https://t.me/mirandi_restaurant" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
@@ -407,7 +447,7 @@
     <div class="wrap">
       <div>
         <p class="kicker">Oilaviy halol restoran va zamonaviy choyxona</p>
-        <h1 id="hero-title">Mazali taom, <span class="gold">samimiy</span> dasturxon</h1>
+        <h1 id="hero-title" data-i18n="h_hero">Mazali taom, <span class="gold">samimiy</span> dasturxon</h1>
         <p class="lede">Milliy, uyg‘ur va yevropa taomlari, choyxona palovi hamda 150 kishigacha banket zallari. Oila bilan tushlikka ham, katta bayramga ham keling.</p>
         <div class="actions">
           <a class="btn btn-gold" href="#menyu">Menyuni ko‘rish</a>
@@ -449,7 +489,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker center">Menyudan tanlab</p>
-        <h2 id="sig-title">Har xil oshxona, <span class="gold">bitta</span> dasturxon</h2>
+        <h2 id="sig-title" data-i18n="h_sig">Har xil oshxona, <span class="gold">bitta</span> dasturxon</h2>
         <p>Milliy, uyg‘ur va yevropa taomlaridan to‘rttasi — qolgani to‘liq menyuda.</p>
       </div>
       <div class="cards">
@@ -487,11 +527,11 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker center">Menyu</p>
-        <h2 id="menu-title">Bugun nima <span class="gold">tanlaysiz?</span></h2>
+        <h2 id="menu-title" data-i18n="h_menu">Bugun nima <span class="gold">tanlaysiz?</span></h2>
       </div>
       <div class="tabs" role="tablist" aria-label="Menyu bo‘limlari" id="tabs"></div>
       <ul class="dishes" id="dishes" role="tabpanel" aria-live="polite"></ul>
-      <p class="menu-foot">Narxlar so‘mda. Yangi taomlar va aksiyalar — <a href="https://t.me/mirandi_restaurant" target="_blank" rel="noopener">Telegram kanalimizda</a>.</p>
+      <p class="menu-foot" data-i18n="menu_foot">Narxlar so‘mda, restoran menyusidan olingan va o‘zgarishi mumkin — aniq narxni <a href="tel:+998998612020">telefon orqali</a> so‘rang. Yangi taomlar va aksiyalar — <a href="https://t.me/mirandi_restaurant" target="_blank" rel="noopener">Telegram kanalimizda</a>.</p>
     </div>
   </section>
 
@@ -500,7 +540,7 @@
     <div class="wrap">
       <div>
         <p class="kicker">Zamonaviy choyxona</p>
-        <h2 id="chai-title">Palov, qozon kabob va <span class="gold">katta lagan</span></h2>
+        <h2 id="chai-title" data-i18n="h_chai">Palov, qozon kabob va <span class="gold">katta lagan</span></h2>
         <p class="intro">Do‘stlar davrasi uchun choyxona taomlari — porsiyalab yoki kilogrammlab buyurtma qiling.</p>
         <ul class="pricelist">
           <li><span class="n">Choyxona palovi</span><span class="dots"></span><span class="p">295 000 <span class="u">/ 1 kg</span></span></li>
@@ -525,19 +565,20 @@
     <div class="wrap">
       <div>
         <p class="kicker">Banket va korporativlar</p>
-        <h2 id="banq-title">Bayramingiz uchun <span class="gold">alohida zal</span></h2>
+        <h2 id="banq-title" data-i18n="h_banq">Bayramingiz uchun <span class="gold">alohida zal</span></h2>
         <p class="body">Umumiy banket zali, alohida VIP xonalar va oilaviy kabinkalar. Sana va mehmonlar sonini ayting — menyu va zalni birga tanlaymiz.</p>
         <ul class="events" aria-label="Qanday tadbirlar o‘tkazamiz">
           <li>Fotiha</li><li>Beshik to‘yi</li><li>Yubiley</li><li>Tug‘ilgan kun</li><li>Korporativ</li><li>Kursdoshlar uchrashuvi</li>
         </ul>
         <ul class="halls" aria-label="Zallar sig‘imi">
-          <li><b>20</b> kishilik</li><li><b>40</b> kishilik</li><li><b>60</b> kishilik</li><li><b>150</b> kishigacha</li>
+          <li data-i18n="hall20"><b>20</b> kishilik</li><li data-i18n="hall40"><b>40</b> kishilik</li><li data-i18n="hall60"><b>60</b> kishilik</li><li data-i18n="hall150"><b>150</b> kishigacha</li>
         </ul>
         <ul class="stats">
           <li><b>4,3</b><span>Google reytingi</span></li>
           <li><b>68,8K</b><span>Instagram obunachisi</span></li>
           <li><b>2 280+</b><span>Telegram obunachisi</span></li>
         </ul>
+        <p class="source" data-i18n="src_stats">Manba: <a href="https://www.google.com/maps/search/?api=1&query=Mirandi+Restaurant+98HC%2B3FR+Tashkent" target="_blank" rel="noopener">Google Maps</a>, <a href="https://www.instagram.com/mirandi_restaurant/" target="_blank" rel="noopener">Instagram</a>, <a href="https://t.me/mirandi_restaurant" target="_blank" rel="noopener">Telegram</a> — 2026-yil dekabr holatiga.</p>
         <div class="actions"><a class="btn btn-gold" href="tel:+998951952121"><svg><use href="#i-phone"/></svg>Banketni band qilish</a><a class="btn btn-line" href="https://t.me/mirandi1" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram’da yozish</a></div>
       </div>
       <div class="collage">
@@ -569,11 +610,11 @@
       <div class="head-row">
         <div>
           <p class="kicker">Mehmonlar fikri</p>
-          <h2 id="rev-title">Unutilmas <span class="gold">kechalar</span></h2>
+          <h2 id="rev-title" data-i18n="h_rev">Unutilmas <span class="gold">kechalar</span></h2>
         </div>
         <div class="rating">
           <div class="row"><span class="stars" aria-hidden="true">★★★★☆</span><b>4,3</b></div>
-          <span>Google Maps’dagi 176 ta sharh</span>
+          <a class="rating-src" href="https://www.google.com/maps/search/?api=1&query=Mirandi+Restaurant+98HC%2B3FR+Tashkent" target="_blank" rel="noopener" data-i18n="src_rating">Google Maps’dagi 176 ta sharh · dekabr 2026</a>
         </div>
       </div>
       <div class="rev-grid">
@@ -633,16 +674,17 @@
           <iframe title="Mirandi Restaurant xaritada" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://maps.google.com/maps?q=Mirandi%20Restaurant%2098HC%2B3FR%20Tashkent&z=16&output=embed"></iframe>
         </div>
-        <p class="directions">Yo‘nalish olish: <a href="https://www.google.com/maps/dir/?api=1&destination=Mirandi+Restaurant+98HC%2B3FR+Tashkent" target="_blank" rel="noopener">Google Maps</a> · <a href="https://yandex.uz/maps/?text=Mirandi%20Restaurant%2C%20Tashkent" target="_blank" rel="noopener">Yandex Xaritalar</a></p>
+        <p class="directions" data-i18n="directions">Yo‘nalish olish: <a href="https://www.google.com/maps/dir/?api=1&destination=Mirandi+Restaurant+98HC%2B3FR+Tashkent" target="_blank" rel="noopener">Google Maps</a> · <a href="https://yandex.uz/maps/?text=Mirandi%20Restaurant%2C%20Tashkent" target="_blank" rel="noopener">Yandex Xaritalar</a></p>
       </div>
     </div>
     <div class="copy">
       <span>© Mirandi Restaurant, Toshkent</span>
-      <span>Narxlar menyu bo‘yicha, o‘zgarishi mumkin</span>
+      <span>Narxlar 2026-yil menyusi bo‘yicha, o‘zgarishi mumkin</span>
     </div>
   </div>
 </footer>
 
+<script src="i18n.js" defer></script>
 <script>
   const MENU = [
     {id:"milliy", name:"Milliy taomlar", items:[
